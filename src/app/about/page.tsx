@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, Award, CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, Flag, Star, Compass, Infinity } from 'lucide-react';
 import CertificateModal from '@/components/CertificateModal';
 import { CERTIFICATES } from '@/lib/data';
 
@@ -13,9 +13,20 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <div className="space-y-16 sm:space-y-20 pb-20">
-      {/* 1. Hero Header */}
-      <section className="bg-slate-950 text-white py-16 sm:py-20 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+      {/* 1. Hero Header - A01: Image background replacing dark grey block */}
+      <section className="relative bg-slate-950 text-white py-20 border-b border-slate-800 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/banners/03_banner-conference-room_2000x821.png"
+            alt="RUIPRO Engineering and Corporate Profile"
+            fill
+            className="object-cover object-center opacity-30"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/80" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
           <h1 className="text-3xl sm:text-5xl font-bold font-heading mb-4">
             About Us
           </h1>
@@ -26,7 +37,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 2. Corporate Profile & Story */}
+      {/* 2. Corporate Profile & Story - G01: Square styling */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-5">
@@ -45,7 +56,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100">
+          <div className="relative aspect-[4/3] overflow-hidden border border-slate-200 bg-slate-100 shadow-2xs">
             <Image
               src="/images/banners/03_banner-conference-room_2000x821.png"
               alt="RUIPRO Engineering and Corporate Profile"
@@ -56,7 +67,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Core Values */}
+      {/* 3. Core Values - G01: Square containers */}
       <section className="bg-slate-50 py-16 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
@@ -64,32 +75,55 @@ export default function AboutPage() {
             <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mt-3" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-[#F16D2C] font-bold text-lg mb-2 block">01</span>
-              <h3 className="font-bold text-slate-900 text-sm mb-2">Category Leadership</h3>
-              <p className="text-xs text-slate-600">To continue on as the best HDMI Fibre cable leaders in our field worldwide.</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-teal-500 text-white flex items-center justify-center mb-3 shadow-2xs">
+                <Flag className="w-7 h-7" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Goal</h3>
+              <div className="w-6 h-0.5 bg-teal-500 mx-auto mb-2.5" />
+              <p className="text-xs text-slate-600 leading-relaxed">
+                To continue on as the best HDMI Fibre cable leaders in our field
+              </p>
             </div>
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-[#F16D2C] font-bold text-lg mb-2 block">02</span>
-              <h3 className="font-bold text-slate-900 text-sm mb-2">Technical Mastery</h3>
-              <p className="text-xs text-slate-600">We have the best know how and equipment currently available.</p>
+
+            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center mb-3 shadow-2xs">
+                <Star className="w-7 h-7" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Process</h3>
+              <div className="w-6 h-0.5 bg-blue-600 mx-auto mb-2.5" />
+              <p className="text-xs text-slate-600 leading-relaxed">
+                We have the best know how and equipment currently available
+              </p>
             </div>
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-[#F16D2C] font-bold text-lg mb-2 block">03</span>
-              <h3 className="font-bold text-slate-900 text-sm mb-2">Trend Alignment</h3>
-              <p className="text-xs text-slate-600">Be up to date with AV trends & produce best cables possible.</p>
+
+            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-[#F16D2C] text-white flex items-center justify-center mb-3 shadow-2xs">
+                <Compass className="w-7 h-7" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Vision</h3>
+              <div className="w-6 h-0.5 bg-[#F16D2C] mx-auto mb-2.5" />
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Be up to date with AV trends &amp; produce best cables possible
+              </p>
             </div>
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-              <span className="text-[#F16D2C] font-bold text-lg mb-2 block">04</span>
-              <h3 className="font-bold text-slate-900 text-sm mb-2">Uncompromising Quality</h3>
-              <p className="text-xs text-slate-600">To produce the best HDMI Fibre cables on the planet.</p>
+
+            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-lime-600 text-white flex items-center justify-center mb-3 shadow-2xs">
+                <Infinity className="w-7 h-7" />
+              </div>
+              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Mission</h3>
+              <div className="w-6 h-0.5 bg-lime-600 mx-auto mb-2.5" />
+              <p className="text-xs text-slate-600 leading-relaxed">
+                To produce the best HDMI Fibre cables on the planet
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Official Certifications Vault */}
+      {/* 4. Official Certifications Vault - A02 & A03: Grouped ATC documents and preview-only display */}
       <section id="certificates" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
@@ -104,12 +138,22 @@ export default function AboutPage() {
         <CertificateModal certificates={CERTIFICATES} />
       </section>
 
-      {/* 5. Global Presence and Trade Shows */}
+      {/* 5. Global Presence and Trade Shows - A01: Image background replacing dark grey block, G01: Square container */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-950 text-white rounded-2xl p-8 sm:p-12 border border-slate-800">
-          <div className="max-w-3xl">
+        <div className="relative bg-slate-950 text-white p-8 sm:p-12 border border-slate-800 overflow-hidden shadow-2xs">
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="/images/application/conference.jpg"
+              alt="Trade Shows and Events"
+              fill
+              className="object-cover object-center opacity-25"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/40" />
+          </div>
+
+          <div className="relative z-10 max-w-3xl">
             <h2 className="text-2xl sm:text-3xl font-bold font-heading mb-2">
-              Trade Shows & Global Outreach
+              Trade Shows &amp; Global Outreach
             </h2>
             <div className="w-16 h-0.5 bg-[#F16D2C] mb-4" />
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
@@ -118,14 +162,14 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all shadow-md"
+                className="inline-flex items-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white px-6 py-3 rounded-[8px] text-xs sm:text-sm font-semibold transition-all shadow-md"
               >
                 <span>Partner with RUIPRO</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/news"
-                className="inline-flex items-center gap-2 bg-slate-850 hover:bg-slate-800 text-slate-200 px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold transition-all border border-slate-700"
+                className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 px-6 py-3 rounded-[8px] text-xs sm:text-sm font-semibold transition-all border border-slate-700"
               >
                 <span>View Trade Show News</span>
               </Link>

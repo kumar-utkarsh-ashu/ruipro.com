@@ -4,56 +4,40 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ExternalLink, ChevronDown, ShieldCheck, ShoppingBag } from 'lucide-react';
+import { Menu, X, ExternalLink, ChevronDown, ShoppingBag } from 'lucide-react';
 
 export default function UniversalHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const pathname = usePathname();
 
+  // Navigation order per G03: Home / Products / About Us / News / Contact Us
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About Us', href: '/about' },
     { name: 'Products', href: '/products', hasDropdown: true },
-    { name: 'News & Updates', href: '/news' },
+    { name: 'About Us', href: '/about' },
+    { name: 'News', href: '/news' },
     { name: 'Contact Us', href: '/contact' },
   ];
 
+  // 4 standard categories per G03 & P01
   const productCategories = [
-    { name: 'All 9 Key Products', href: '/products' },
-    { name: '8K HDMI Optical Cables', href: '/products?category=HDMI+Cables' },
-    { name: 'DisplayPort 1.4 Optical Cables', href: '/products?category=DisplayPort+Cables' },
-    { name: 'Detachable Modules & Extenders', href: '/products?category=Modules+%26+Extenders' },
-    { name: 'Bulk Fiber & Wall Plates', href: '/products?category=Bulk+Fiber+%26+Accessories' },
+    { name: 'All Products', href: '/products' },
+    { name: 'HDMI Cables', href: '/products?category=HDMI+Cables' },
+    { name: 'DisplayPort Cables', href: '/products?category=DisplayPort+Cables' },
+    { name: 'Modules', href: '/products?category=Modules' },
+    { name: 'Accessories', href: '/products?category=Accessories' },
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full bg-slate-950/95 backdrop-blur border-b border-slate-800 text-slate-100">
-      {/* Top Utility Bar */}
+      {/* Top Utility Bar - G03: Keep distributor invite, remove NOTICE badge & right-hand showcase text */}
       <div className="bg-slate-900 border-b border-slate-800 px-4 py-2 text-xs font-medium text-slate-300">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <div className="flex items-center gap-2 text-center sm:text-left">
-            <span className="bg-[#F16D2C] text-white px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase">Notice</span>
-            <span>Looking forward to becoming a RUIPRO distributor?</span>
-            <Link href="/contact#distributor" className="text-[#F16D2C] hover:text-white underline transition-colors">
-              Click here to apply
-            </Link>
-          </div>
-          <div className="flex items-center gap-4 text-slate-300">
-            <span className="hidden md:inline-flex items-center gap-1.5 text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#F16D2C]" />
-              Official Brand Showcase
-            </span>
-            <a
-              href="https://ruipro.store/collections/all"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#F16D2C] hover:text-white transition-colors font-semibold"
-            >
-              <span>Store: ruipro.store</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
+        <div className="max-w-7xl mx-auto flex items-center justify-center text-center gap-2">
+          <span>Looking forward to becoming a RUIPRO distributor?</span>
+          <Link href="/contact?type=distributor" className="text-[#F16D2C] hover:text-white underline font-semibold transition-colors">
+            Click here to apply
+          </Link>
         </div>
       </div>
 
@@ -94,15 +78,15 @@ export default function UniversalHeader() {
                     <ChevronDown className="w-4 h-4 text-slate-400" />
                   </Link>
 
-                  {/* Dropdown Menu */}
+                  {/* Dropdown Menu - G01: Square corners */}
                   {productsDropdownOpen && (
-                    <div className="absolute top-full left-0 w-64 pt-2 shadow-2xl animate-in fade-in slide-in-from-top-1 duration-150">
-                      <div className="bg-slate-900 border border-slate-800 rounded-lg p-2 shadow-xl">
+                    <div className="absolute top-full left-0 w-60 pt-2 shadow-2xl animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="bg-slate-900 border border-slate-800 p-2 shadow-xl rounded-none">
                         {productCategories.map((cat) => (
                           <Link
                             key={cat.name}
                             href={cat.href}
-                            className="block px-3 py-2 text-xs text-slate-300 hover:text-white hover:bg-slate-800 rounded transition-colors"
+                            className="block px-3 py-2 text-xs text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
                           >
                             {cat.name}
                           </Link>
@@ -128,13 +112,13 @@ export default function UniversalHeader() {
           })}
         </nav>
 
-        {/* Header Actions */}
+        {/* Header Actions - G03 & G01: Shop Official Store with 8px radius */}
         <div className="hidden lg:flex items-center gap-4">
           <a
             href="https://ruipro.store/collections/all"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-all shadow-lg shadow-orange-600/20 active:scale-95"
+            className="inline-flex items-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white px-5 py-2.5 rounded-[8px] text-sm font-semibold transition-all shadow-lg shadow-orange-600/20 active:scale-95"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Shop Official Store</span>
@@ -148,14 +132,14 @@ export default function UniversalHeader() {
             href="https://ruipro.store/collections/all"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 bg-[#F16D2C] text-white px-3 py-1.5 rounded text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 bg-[#F16D2C] text-white px-3 py-1.5 rounded-[8px] text-xs font-semibold"
           >
             <span>Shop</span>
             <ExternalLink className="w-3 h-3" />
           </a>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none"
+            className="p-2 text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none"
             aria-label="Toggle Mobile Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -201,10 +185,10 @@ export default function UniversalHeader() {
               href="https://ruipro.store/collections/all"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-3 rounded-lg text-sm font-semibold transition-all"
+              className="w-full flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-3 rounded-[8px] text-sm font-semibold transition-all"
             >
               <ShoppingBag className="w-4 h-4" />
-              <span>Shop on ruipro.store</span>
+              <span>Shop Official Store</span>
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>

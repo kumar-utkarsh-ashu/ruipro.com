@@ -1,17 +1,32 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export default function ContactForm() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get('type') === 'distributor' ? 'Distributor Application' : 'General Support';
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    category: 'General Support',
-    subject: '',
+    category: initialCategory,
+    subject: initialCategory === 'Distributor Application' ? 'Distributor Application Inquiry' : '',
     message: '',
-    website_hp: '' // Honeypot field for anti-bot protection
+    website_hp: ''
   });
+
+  useEffect(() => {
+    if (searchParams.get('type') === 'distributor') {
+      setFormData((prev) => ({
+        ...prev,
+        category: 'Distributor Application',
+        subject: prev.subject || 'Distributor Application Inquiry'
+      }));
+    }
+  }, [searchParams]);
+
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [charCount, setCharCount] = useState(0);
@@ -22,17 +37,13 @@ export default function ContactForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 1. Honeypot check: Bots fill hidden inputs
     if (formData.website_hp) {
-      // Silently drop bot submission
       setStatus('success');
       return;
     }
 
-    // 2. Strict Input Trimming & Validation
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
-    const trimmedSubject = formData.subject.trim();
     const trimmedMessage = formData.message.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedMessage) {
@@ -41,7 +52,6 @@ export default function ContactForm() {
       return;
     }
 
-    // 3. RFC 5322 Compliant Email Check
     const emailRegex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
     if (!emailRegex.test(trimmedEmail)) {
       setStatus('error');
@@ -49,10 +59,9 @@ export default function ContactForm() {
       return;
     }
 
-    // 4. Payload Size Limit to prevent memory exhaustion DoS
     if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
       setStatus('error');
-      setErrorMessage('Message exceeds the maximum permitted length of 5,000 characters.');
+      setErrorMessage('Message exceeds maximum permitted length.');
       return;
     }
 
@@ -72,17 +81,17 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+    <div id="contact-form" className="bg-white border border-slate-200 p-6 sm:p-8 shadow-2xs">
       <div className="mb-6">
         <h3 className="text-xl font-bold text-slate-900 font-heading mb-1">Contact Us</h3>
         <div className="w-12 h-0.5 bg-[#F16D2C] mb-3" />
         <p className="text-xs sm:text-sm text-slate-500">
-          Our technical and distribution support team will respond within 24 business hours.
+          Our technical and support team will respond within 24 business hours.
         </p>
       </div>
 
       {status === 'success' && (
-        <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
+        <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
             <strong className="font-bold">Inquiry Sent Successfully!</strong>
@@ -94,7 +103,7 @@ export default function ContactForm() {
       )}
 
       {status === 'error' && (
-        <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
+        <div className="mb-6 p-4 bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
           <div>
             <strong className="font-bold">Validation Error</strong>
@@ -104,7 +113,7 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Anti-Bot Honeypot Field (Hidden from real users, filled by automated scrapers) */}
+        {/* Anti-Bot Honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_hp">Leave this field blank</label>
           <input
@@ -126,7 +135,7 @@ export default function ContactForm() {
               maxLength={MAX_INPUT_LENGTH}
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F16D2C] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
               placeholder="Your name"
             />
           </div>
@@ -138,7 +147,7 @@ export default function ContactForm() {
               maxLength={MAX_INPUT_LENGTH}
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F16D2C] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
               placeholder="Your email"
             />
           </div>
@@ -150,7 +159,7 @@ export default function ContactForm() {
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F16D2C] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#F16D2C]"
             >
               <option value="General Support">General Support</option>
               <option value="Distributor Application">Distributor Application</option>
@@ -167,7 +176,7 @@ export default function ContactForm() {
               maxLength={MAX_INPUT_LENGTH}
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F16D2C] focus:border-transparent"
+              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
               placeholder="Subject"
             />
           </div>
@@ -189,15 +198,16 @@ export default function ContactForm() {
               setFormData({ ...formData, message: e.target.value });
               setCharCount(e.target.value.length);
             }}
-            className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F16D2C] focus:border-transparent resize-y"
+            className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C] resize-y"
             placeholder="Please detail your inquiry, specifications, or distribution requirements..."
           />
         </div>
 
+        {/* G01: 8px corner radius for button */}
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full inline-flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-3.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-md shadow-orange-600/20 disabled:opacity-50"
+          className="w-full inline-flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-3.5 rounded-[8px] text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 disabled:opacity-50"
         >
           {status === 'submitting' ? (
             <span>Submitting...</span>

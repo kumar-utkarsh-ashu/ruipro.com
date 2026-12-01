@@ -2,8 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { Calendar, Tag, ArrowLeft, ArrowRight, Share2 } from 'lucide-react';
-import { NEWS_ARTICLES, NewsItem } from '@/lib/data';
+import { Calendar, ArrowLeft, ArrowRight } from 'lucide-react';
+import { NEWS_ARTICLES } from '@/lib/data';
 
 export function generateStaticParams() {
   return NEWS_ARTICLES.map((article) => ({
@@ -52,7 +52,7 @@ export default function NewsDetailPage({
       {/* Header Info */}
       <header className="space-y-4">
         <div className="flex items-center gap-3 text-xs">
-          <span className="bg-orange-50 text-[#F16D2C] font-bold px-3 py-1 rounded-full uppercase tracking-wider text-[11px]">
+          <span className="bg-orange-50 text-[#F16D2C] font-bold px-3 py-1 uppercase tracking-wider text-[11px]">
             {article.category}
           </span>
           <span className="text-slate-400 flex items-center gap-1">
@@ -65,8 +65,8 @@ export default function NewsDetailPage({
         </h1>
       </header>
 
-      {/* Media Hero */}
-      <div className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm aspect-video relative">
+      {/* Media Hero - G01: Square styling */}
+      <div className="border border-slate-200 bg-slate-900 shadow-2xs aspect-video relative overflow-hidden">
         {article.youtubeId ? (
           <iframe
             src={'https://www.youtube.com/embed/' + article.youtubeId}
@@ -91,7 +91,7 @@ export default function NewsDetailPage({
 
       {/* Article Content */}
       <article className="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4">
-        <p className="text-base sm:text-lg font-medium text-slate-900 leading-relaxed border-l-4 border-[#F16D2C] pl-4 py-1 italic bg-orange-50/50 rounded-r-lg">
+        <p className="text-base sm:text-lg font-medium text-slate-900 leading-relaxed border-l-4 border-[#F16D2C] pl-4 py-1 italic bg-orange-50/50">
           {article.excerpt}
         </p>
         <p className="whitespace-pre-line pt-4">
@@ -100,32 +100,30 @@ export default function NewsDetailPage({
       </article>
 
       {/* Pagination Footer */}
-      <div className="border-t border-slate-200 pt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="pt-8 border-t border-slate-200 flex justify-between items-center text-xs sm:text-sm">
         {prevArticle ? (
           <Link
             href={'/news/' + prevArticle.slug}
-            className="p-4 rounded-xl border border-slate-200 hover:border-[#F16D2C] hover:bg-slate-50 transition-all flex flex-col group"
+            className="flex items-center gap-2 text-slate-600 hover:text-[#F16D2C] transition-colors"
           >
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1">
-              <ArrowLeft className="w-3 h-3 group-hover:-translate-x-0.5 transition-transform" />
-              Previous Article
-            </span>
-            <span className="text-xs font-bold text-slate-800 line-clamp-1">{prevArticle.title}</span>
+            <ArrowLeft className="w-4 h-4" />
+            <span className="truncate max-w-[200px] sm:max-w-xs">{prevArticle.title}</span>
           </Link>
-        ) : <div />}
+        ) : (
+          <span />
+        )}
 
         {nextArticle ? (
           <Link
             href={'/news/' + nextArticle.slug}
-            className="p-4 rounded-xl border border-slate-200 hover:border-[#F16D2C] hover:bg-slate-50 transition-all flex flex-col items-end text-right group"
+            className="flex items-center gap-2 text-slate-600 hover:text-[#F16D2C] transition-colors text-right"
           >
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1 mb-1">
-              Next Article
-              <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-            <span className="text-xs font-bold text-slate-800 line-clamp-1">{nextArticle.title}</span>
+            <span className="truncate max-w-[200px] sm:max-w-xs">{nextArticle.title}</span>
+            <ArrowRight className="w-4 h-4" />
           </Link>
-        ) : <div />}
+        ) : (
+          <span />
+        )}
       </div>
     </div>
   );

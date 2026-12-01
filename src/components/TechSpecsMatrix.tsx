@@ -19,10 +19,10 @@ export default function TechSpecsMatrix({ product }: TechSpecsMatrixProps) {
   ];
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+    <div className="bg-white border border-slate-200 overflow-hidden shadow-2xs">
       <div className="bg-slate-900 text-white px-6 py-4">
         <h3 className="font-bold text-base font-heading">Technical Specifications</h3>
-        <p className="text-xs text-slate-400">Verified engineering parameters for {product.shortTitle}</p>
+        <p className="text-xs text-slate-400">Verified engineering parameters for {product.shortTitle || product.title}</p>
       </div>
       <div className="divide-y divide-slate-100 text-sm">
         {specRows.map((row, idx) => (

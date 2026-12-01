@@ -1,12 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ExternalLink, Check, Info } from 'lucide-react';
 import ProductCard from '@/components/ProductCard';
 import { PRODUCTS } from '@/lib/data';
 
 export const metadata = {
-  title: 'Product Showcase | RUIPRO Official 9-Product Catalog',
-  description: 'Explore the complete RUIPRO 9-product catalog featuring 8K detachable armored HDMI 2.1 cables, DisplayPort 1.4 cables, MPO bulk trunk fiber, and keystone wall plates.',
+  title: 'Product Catalog | RUIPRO Fiber Optic Connectivity',
+  description: 'Explore the complete RUIPRO 18-product catalog featuring 8K detachable armored HDMI 2.1 cables, DisplayPort 1.4 cables, optical modules, MPO bulk trunk fiber, and architectural wall plates.',
 };
 
 export default function ProductsPage({
@@ -16,12 +17,13 @@ export default function ProductsPage({
 }) {
   const selectedCategory = searchParams?.category || 'All';
 
+  // 4 standard categories + All per P01
   const categories = [
     'All',
     'HDMI Cables',
     'DisplayPort Cables',
-    'Modules & Extenders',
-    'Bulk Fiber & Accessories',
+    'Modules',
+    'Accessories',
   ];
 
   const filteredProducts = selectedCategory === 'All'
@@ -30,22 +32,33 @@ export default function ProductsPage({
 
   return (
     <div className="space-y-16 pb-20">
-      {/* 1. Header */}
-      <section className="bg-slate-950 text-white py-16 border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl font-bold font-heading mb-4">
-            Product Showcase
+      {/* 1. Header with Background Image - A01: Replace dark grey block with suitable photography */}
+      <section className="relative bg-slate-950 text-white py-20 border-b border-slate-800 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/banners/02_banner-detachable-hdmi_2000x821.png"
+            alt="RUIPRO Product Lineup"
+            fill
+            className="object-cover object-center opacity-30"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/80" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+          <h1 className="text-3xl sm:text-5xl font-bold font-heading mb-4">
+            Product Catalog
           </h1>
-          <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mb-4" />
+          <div className="w-20 h-0.5 bg-[#F16D2C] mx-auto mb-5" />
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            For our dedicated Product Showcase page, we feature 9 key products and product ranges sold on ruipro.store. Click any product below to view full details, specifications, and direct purchase options on our official store or Amazon.
+            Explore our complete lineup of 18 active optical cables, detachable connectivity systems, and installation accessories currently available on our official store.
           </p>
         </div>
       </section>
 
-      {/* 2. Category Filter Bar */}
+      {/* 2. Category Filter Bar - G01 & P01: Square styling, 4 categories + All */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-200/70 rounded-xl max-w-fit mx-auto border border-slate-300/60">
+        <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 bg-slate-100 max-w-fit mx-auto border border-slate-200">
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
             const href = cat === 'All' ? '/products' : '/products?category=' + encodeURIComponent(cat);
@@ -53,10 +66,10 @@ export default function ProductsPage({
               <Link
                 key={cat}
                 href={href}
-                className={'px-4 py-2 rounded-lg text-xs font-semibold transition-all ' + (
+                className={'px-4 py-2 text-xs font-semibold transition-all rounded-[8px] ' + (
                   isSelected
                     ? 'bg-[#F16D2C] text-white shadow-sm'
-                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200/50'
+                    : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200/60'
                 )}
               >
                 {cat}
@@ -66,18 +79,18 @@ export default function ProductsPage({
         </div>
       </section>
 
-      {/* 3. Products Grid */}
+      {/* 3. Products Grid - P01 (18 products), P02 (open square cards), P03 (2 columns on mobile) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      {/* 4. Comparison Matrix */}
+      {/* 4. Comparison Matrix - G01: Square container */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div className="bg-white border border-slate-200 overflow-hidden shadow-2xs">
           <div className="bg-slate-900 text-white p-6 sm:p-8">
             <span className="text-xs font-bold uppercase tracking-wider text-[#F16D2C]">Decision Guide</span>
             <h2 className="text-xl sm:text-2xl font-bold font-heading mt-1">
@@ -148,9 +161,9 @@ export default function ProductsPage({
         </div>
       </section>
 
-      {/* 5. Conduit Guidance Box */}
+      {/* 5. Conduit Guidance Box - G01: Square border */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-orange-50 border border-orange-200 rounded-2xl p-6 sm:p-8 flex items-start gap-4">
+        <div className="bg-orange-50 border border-orange-200 p-6 sm:p-8 flex items-start gap-4">
           <Info className="w-6 h-6 text-[#F16D2C] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-slate-900 font-heading">
