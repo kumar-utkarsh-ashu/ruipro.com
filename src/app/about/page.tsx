@@ -12,26 +12,26 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="space-y-16 sm:space-y-20 pb-20">
+    <div className="space-y-20 sm:space-y-28 pb-24">
       {/* 1. Hero Header - A01: Image background replacing dark grey block */}
-      <section className="relative bg-slate-950 text-white py-20 border-b border-slate-800 overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-24 sm:py-28 border-b border-slate-800 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/banners/03_banner-conference-room_2000x821.png"
+            src="/images/backgrounds/3.jpg"
             alt="RUIPRO Engineering and Corporate Profile"
             fill
-            className="object-cover object-center opacity-30"
+            className="object-cover object-center opacity-75"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/50 to-slate-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <h1 className="text-3xl sm:text-5xl font-bold font-heading mb-4">
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold font-heading mb-5">
             About Us
           </h1>
-          <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mb-6" />
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mb-7" />
+          <p className="text-[15px] text-slate-200 leading-[1.5]">
             RUIPRO is a fiber optic connectivity brand of SUNIIN TECHNOLOGY, a company established in 2015. Since introducing our first fiber optic HDMI cables in 2016, we have expanded our range to include DisplayPort cables, full-fiber solutions, detachable connectivity systems, and installation accessories.
           </p>
         </div>
@@ -39,19 +39,19 @@ export default function AboutPage() {
 
       {/* 2. Corporate Profile & Story - G01: Square styling */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="space-y-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-heading">
               Engineering Practical AV Connections
             </h2>
             <div className="w-16 h-0.5 bg-[#F16D2C]" />
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-[15px] text-slate-600 leading-[1.5]">
               We develop and manufacture products for home theaters, gaming setups, professional AV systems, and integrated AV installations. Our work focuses on practical installation needs: reliable signal transmission over long distances, flexible cable routing, and connections that are easier to install, maintain, and upgrade.
             </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-[15px] text-slate-600 leading-[1.5]">
               RUIPRO has earned an international reputation for its fiber optic cables, with positive reviews across AV and technology publications, review websites, and enthusiast forums. Our products reach customers worldwide through retail channels and a network of distributors and AV resellers.
             </p>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-[15px] text-slate-600 leading-[1.5]">
               From product development and manufacturing to quality control and technical support, we work closely with customers and installation partners to address real connection challenges and improve the products we make.
             </p>
           </div>
@@ -68,54 +68,54 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Core Values - G01: Square containers */}
-      <section className="bg-slate-50 py-16 border-y border-slate-200">
+      <section className="bg-slate-50 py-20 sm:py-24 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">Our Core Values</h2>
-            <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mt-3" />
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-heading">Our Core Values</h2>
+            <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mt-4" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-teal-500 text-white flex items-center justify-center mb-3 shadow-2xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
+            <div className="bg-white p-7 sm:p-8 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-teal-500 text-white flex items-center justify-center mb-4 shadow-2xs">
                 <Flag className="w-7 h-7" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Goal</h3>
-              <div className="w-6 h-0.5 bg-teal-500 mx-auto mb-2.5" />
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-lg text-slate-900 mb-2 font-heading">Goal</h3>
+              <div className="w-6 h-0.5 bg-teal-500 mx-auto mb-3.5" />
+              <p className="text-[15px] text-slate-600 leading-[1.5]">
                 To continue on as the best HDMI Fibre cable leaders in our field
               </p>
             </div>
 
-            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center mb-3 shadow-2xs">
+            <div className="bg-white p-7 sm:p-8 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center mb-4 shadow-2xs">
                 <Star className="w-7 h-7" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Process</h3>
-              <div className="w-6 h-0.5 bg-blue-600 mx-auto mb-2.5" />
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-lg text-slate-900 mb-2 font-heading">Process</h3>
+              <div className="w-6 h-0.5 bg-blue-600 mx-auto mb-3.5" />
+              <p className="text-[15px] text-slate-600 leading-[1.5]">
                 We have the best know how and equipment currently available
               </p>
             </div>
 
-            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-[#F16D2C] text-white flex items-center justify-center mb-3 shadow-2xs">
+            <div className="bg-white p-7 sm:p-8 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-[#F16D2C] text-white flex items-center justify-center mb-4 shadow-2xs">
                 <Compass className="w-7 h-7" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Vision</h3>
-              <div className="w-6 h-0.5 bg-[#F16D2C] mx-auto mb-2.5" />
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-lg text-slate-900 mb-2 font-heading">Vision</h3>
+              <div className="w-6 h-0.5 bg-[#F16D2C] mx-auto mb-3.5" />
+              <p className="text-[15px] text-slate-600 leading-[1.5]">
                 Be up to date with AV trends &amp; produce best cables possible
               </p>
             </div>
 
-            <div className="bg-white p-6 border border-slate-200 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-full bg-lime-600 text-white flex items-center justify-center mb-3 shadow-2xs">
+            <div className="bg-white p-7 sm:p-8 border border-slate-200 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-full bg-lime-600 text-white flex items-center justify-center mb-4 shadow-2xs">
                 <Infinity className="w-7 h-7" />
               </div>
-              <h3 className="font-bold text-base text-slate-900 mb-1 font-heading">Mission</h3>
-              <div className="w-6 h-0.5 bg-lime-600 mx-auto mb-2.5" />
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <h3 className="font-bold text-lg text-slate-900 mb-2 font-heading">Mission</h3>
+              <div className="w-6 h-0.5 bg-lime-600 mx-auto mb-3.5" />
+              <p className="text-[15px] text-slate-600 leading-[1.5]">
                 To produce the best HDMI Fibre cables on the planet
               </p>
             </div>
@@ -125,12 +125,12 @@ export default function AboutPage() {
 
       {/* 4. Official Certifications Vault - A02 & A03: Grouped ATC documents and preview-only display */}
       <section id="certificates" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-heading">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 font-heading">
             Official Certifications Vault
           </h2>
-          <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mt-3 mb-4" />
-          <p className="text-xs sm:text-sm text-slate-500">
+          <div className="w-16 h-0.5 bg-[#F16D2C] mx-auto mt-4 mb-5" />
+          <p className="text-[15px] text-slate-600 leading-[1.5]">
             RUIPRO is a brand owned by SUNIIN TECHNOLOGY CO., LIMITED, so compliance documents are issued under the SUNIIN company name.
           </p>
         </div>
@@ -143,12 +143,12 @@ export default function AboutPage() {
         <div className="relative bg-slate-950 text-white p-8 sm:p-12 border border-slate-800 overflow-hidden shadow-2xs">
           <div className="absolute inset-0 z-0">
             <Image
-              src="/images/application/conference.jpg"
+              src="/images/backgrounds/earth-bg.jpg"
               alt="Trade Shows and Events"
               fill
-              className="object-cover object-center opacity-25"
+              className="object-cover object-center opacity-75"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/40" />
           </div>
 
           <div className="relative z-10 max-w-3xl">

@@ -31,26 +31,26 @@ export default function ProductsPage({
     : PRODUCTS.filter((p) => p.category === selectedCategory);
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-20 sm:space-y-24 pb-24">
       {/* 1. Header with Background Image - A01: Replace dark grey block with suitable photography */}
-      <section className="relative bg-slate-950 text-white py-20 border-b border-slate-800 overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-24 sm:py-28 border-b border-slate-800 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/banners/02_banner-detachable-hdmi_2000x821.png"
+            src="/images/backgrounds/8.jpg"
             alt="RUIPRO Product Lineup"
             fill
-            className="object-cover object-center opacity-30"
+            className="object-cover object-center opacity-75"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/50 to-slate-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <h1 className="text-3xl sm:text-5xl font-bold font-heading mb-4">
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold font-heading mb-5">
             Product Catalog
           </h1>
-          <div className="w-20 h-0.5 bg-[#F16D2C] mx-auto mb-5" />
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div className="w-20 h-0.5 bg-[#F16D2C] mx-auto mb-7" />
+          <p className="text-[15px] text-slate-200 leading-[1.5]">
             Explore our complete lineup of 18 active optical cables, detachable connectivity systems, and installation accessories currently available on our official store.
           </p>
         </div>

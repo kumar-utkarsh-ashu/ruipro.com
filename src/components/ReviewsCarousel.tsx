@@ -13,26 +13,26 @@ function ReviewCard({ review }: { review: ReviewItem }) {
   const isLong = review.quote.length > 150;
 
   return (
-    <div className="bg-white border border-slate-200 p-4 sm:p-5 flex flex-col justify-between hover:border-slate-300 transition-colors shadow-2xs h-full">
+    <div className="bg-white border border-slate-200 p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors shadow-2xs h-full">
       <div>
-        <Quote className="w-5 h-5 text-[#F16D2C]/40 mb-2" />
-        <p className="text-xs text-slate-600 leading-relaxed italic">
+        <Quote className="w-6 h-6 text-[#F16D2C]/40 mb-3" />
+        <p className="text-[15px] text-slate-600 leading-[1.5] italic">
           &ldquo;{isLong && !expanded ? `${review.quote.slice(0, 140)}...` : review.quote}&rdquo;
         </p>
         {isLong && (
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="text-xs font-semibold text-[#F16D2C] hover:text-[#d9571f] hover:underline mt-2 inline-flex items-center cursor-pointer focus:outline-none"
+            className="text-sm font-semibold text-[#F16D2C] hover:text-[#d9571f] hover:underline mt-3 inline-flex items-center cursor-pointer focus:outline-none"
           >
             {expanded ? 'Read less' : 'Read more'}
           </button>
         )}
       </div>
-      <div className="pt-3 border-t border-slate-100 mt-4">
-        <div className="font-bold text-xs sm:text-sm text-slate-900">{review.author}</div>
-        <div className="text-[11px] text-[#F16D2C] font-medium truncate">{review.cable}</div>
-        <div className="text-[10px] text-slate-400 mt-0.5">{review.source}</div>
+      <div className="pt-4 border-t border-slate-100 mt-5">
+        <div className="font-bold text-[15px] text-slate-900 font-heading">{review.author}</div>
+        <div className="text-xs text-[#F16D2C] font-medium truncate mt-0.5">{review.cable}</div>
+        <div className="text-xs text-slate-400 mt-0.5">{review.source}</div>
       </div>
     </div>
   );
@@ -76,7 +76,7 @@ export default function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
       </div>
 
       {/* Reviews Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {currentReviews.map((rev, idx) => (
           <ReviewCard key={`${rev.author}-${idx}`} review={rev} />
         ))}

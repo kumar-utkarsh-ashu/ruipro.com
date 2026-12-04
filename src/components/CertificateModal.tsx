@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from 'react';
-import { FileText, X, ShieldCheck, Eye, CheckCircle2 } from 'lucide-react';
+import Image from 'next/image';
+import { FileText, X, ShieldCheck, Eye } from 'lucide-react';
 import { CertificateItem } from '@/lib/data';
 
 interface CertificateModalProps {
@@ -15,26 +16,26 @@ export default function CertificateModal({ certificates }: CertificateModalProps
   return (
     <div className="space-y-6">
       {/* Certificates Grid - A03: Grouped ATC series + other certificates; G01: Square cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {certificates.map((cert) => {
           const isGrouped = cert.isGroupedATC && cert.groupVariants && cert.groupVariants.length > 0;
 
           return (
             <div
               key={cert.id}
-              className="bg-white border border-slate-200 p-6 flex flex-col justify-between hover:border-slate-300 transition-colors shadow-2xs"
+              className="bg-white border border-slate-200 p-7 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors shadow-2xs"
             >
               <div>
-                <div className="w-12 h-12 bg-orange-50 text-[#F16D2C] flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-orange-50 text-[#F16D2C] flex items-center justify-center mb-5">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <span className="text-[11px] font-bold text-[#F16D2C] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#F16D2C] uppercase tracking-wider">
                   {cert.category}
                 </span>
-                <h4 className="text-base font-bold text-slate-900 mt-1 mb-2 font-heading">
+                <h4 className="text-lg font-bold text-slate-900 mt-1.5 mb-3 font-heading">
                   {cert.title}
                 </h4>
-                <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                <p className="text-[15px] text-slate-600 leading-[1.5] mb-5">
                   {cert.summary}
                 </p>
 
@@ -141,20 +142,33 @@ export default function CertificateModal({ certificates }: CertificateModalProps
                 </>
               )}
 
-              {/* Blurred Certificate Display Notice per A02 */}
-              <div className="mt-4 p-4 bg-white border border-dashed border-slate-300 text-center space-y-2">
-                <div className="filter blur-[1.5px] select-none pointer-events-none opacity-60 text-xs text-slate-600 font-mono py-6">
-                  [ OFFICIAL CONFIRMATION OF TESTING ]<br />
-                  HDMI FORUM AUTHORIZED TEST CENTER (ATC) &bull; LABORATORY COMPLIANCE<br />
-                  APPLICANT: SUNIIN TECHNOLOGY CO., LIMITED<br />
-                  MODEL: SNAOC21V101A ULTRA HIGH SPEED HDMI 2.1 CABLE<br />
-                  BANDWIDTH: 48.0 Gbps UNCOMPRESSED TRANSMISSION VERIFIED<br />
-                  TEST STANDARD: HDMI SPECIFICATION 2.1b COMPLIANT
-                </div>
-                <p className="text-[11px] text-slate-500 italic">
-                  Preserved blur level for web security and proprietary technical protection.
-                </p>
-              </div>
+              {/* Blurred Certificate Display Image per A02 */}
+              {(() => {
+                const activeImage =
+                  selectedCert.isGroupedATC && selectedCert.groupVariants
+                    ? selectedCert.groupVariants[selectedLengthTab]?.previewImage || selectedCert.previewImage
+                    : selectedCert.previewImage;
+
+                return activeImage ? (
+                  <div
+                    className="mt-4 p-4 bg-white border border-slate-200 text-center space-y-3 select-none"
+                    onContextMenu={(e) => e.preventDefault()}
+                  >
+                    <div className="relative w-full aspect-[3/4] max-h-[460px] mx-auto overflow-hidden bg-slate-100 border border-slate-200">
+                      <Image
+                        src={activeImage}
+                        alt={`${selectedCert.title} — Web Display Copy`}
+                        fill
+                        className="object-contain pointer-events-none select-none"
+                        draggable={false}
+                      />
+                    </div>
+                    <p className="text-[12px] text-slate-500 italic">
+                      Web display copy — blurred for proprietary technical and document protection.
+                    </p>
+                  </div>
+                ) : null;
+              })()}
 
               <p className="text-[11px] text-slate-500 pt-2 border-t border-slate-200">
                 RUIPRO is a brand owned by SUNIIN TECHNOLOGY CO., LIMITED. Compliance and test documents are issued under the SUNIIN company name.

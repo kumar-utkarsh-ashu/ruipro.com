@@ -56,6 +56,7 @@ export interface CertificateItem {
     length: string;
     model: string;
     file: string;
+    previewImage?: string;
     summary: string;
   }[];
 }
@@ -941,25 +942,28 @@ export const CERTIFICATES: CertificateItem[] = [
     validity: 'Model Series SNAOC21V101A (7.6m, 10m & 15m)',
     file: '/docs/certificates/HDMI-Forum-ATC-SNAOC21V101A-15m.pdf.pdf',
     summary: 'Official Authorized Test Center (ATC) laboratory test reports confirming uncompressed 48Gbps ultra high speed compliance across 7.6m, 10m, and 15m cable lengths.',
-    previewImage: '/images/application/conference.jpg',
+    previewImage: '/images/certificates/HDMI-Forum-ATC-SNAOC21V101A-15m.jpg',
     isGroupedATC: true,
     groupVariants: [
       {
         length: '7.6m (25ft)',
         model: 'Model SNAOC21V101A (7.6 Meters)',
         file: '/docs/certificates/HDMI-Forum-ATC-SNAOC21V101A-7.6m.pdf.pdf',
+        previewImage: '/images/certificates/HDMI-Forum-ATC-SNAOC21V101A-7.6m.jpg',
         summary: 'Official ATC test confirmation for 7.6m (25ft) cable meeting full Ultra High Speed HDMI 2.1 specifications.'
       },
       {
         length: '10m (33ft)',
         model: 'Model SNAOC21V101A (10 Meters)',
         file: '/docs/certificates/HDMI-Forum-ATC-SNAOC21V101A-10m.pdf.pdf',
+        previewImage: '/images/certificates/HDMI-Forum-ATC-SNAOC21V101A-10m.jpg',
         summary: 'ATC test confirmation certifying full bandwidth, low EMI interference, and eARC support on 10m cable runs.'
       },
       {
         length: '15m (50ft)',
         model: 'Model SNAOC21V101A (15 Meters)',
         file: '/docs/certificates/HDMI-Forum-ATC-SNAOC21V101A-15m.pdf.pdf',
+        previewImage: '/images/certificates/HDMI-Forum-ATC-SNAOC21V101A-15m.jpg',
         summary: 'Official Authorized Test Center (ATC) laboratory test report confirming uncompressed 48Gbps compliance at 15 meters length.'
       }
     ]
@@ -970,6 +974,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'HDMI Licensing',
     validity: 'Valid through July 30, 2027',
     file: '/docs/certificates/SUNIIN-HDMI-Adopter-2026-2027.pdf.pdf',
+    previewImage: '/images/certificates/SUNIIN-HDMI-Adopter-2026-2027.jpg',
     summary: 'Official HDMI licensing agreement issued under parent corporation SUNIIN TECHNOLOGY CO., LIMITED.'
   },
   {
@@ -978,6 +983,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'European Electromagnetic Compatibility',
     validity: 'SNAOC21V101A Series',
     file: '/docs/certificates/CE-EMC-SNAOC21V101A-Series.pdf.pdf',
+    previewImage: '/images/certificates/CE-EMC-SNAOC21V101A-Series_Page-1.jpg',
     summary: 'Confirms that optical transceivers operate within stringent European electromagnetic radiation thresholds.'
   },
   {
@@ -986,6 +992,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Hazardous Substances Compliance',
     validity: 'SNAOC21V101A Series',
     file: '/docs/certificates/RoHS-SNAOC21V101A-Series.pdf.pdf',
+    previewImage: '/images/certificates/RoHS-SNAOC21V101A-Series.jpg',
     summary: 'Guarantees lead-free, non-toxic manufacturing in full compliance with European RoHS directives.'
   },
   {
@@ -994,6 +1001,7 @@ export const CERTIFICATES: CertificateItem[] = [
     category: 'Chemical Safety Reference',
     validity: 'SNAOC21V101A Series',
     file: '/docs/certificates/POPs-SCCP-Test-Report-SNAOC21V101A-Series.pdf.pdf',
+    previewImage: '/images/certificates/POPs-SCCP-Test-Report-SNAOC21V101A-Series_Page-1.jpg',
     summary: 'Supplementary laboratory chemical safety certification verifying absence of short-chain chlorinated paraffins.'
   }
 ];

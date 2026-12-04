@@ -30,26 +30,26 @@ export default function NewsPage({
     : NEWS_ARTICLES.filter((a) => a.category === selectedCategory);
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-20 sm:space-y-24">
       {/* 1. Header with Image Background - A01: Replace dark grey block */}
-      <section className="relative bg-slate-950 text-white py-20 border-b border-slate-800 overflow-hidden">
+      <section className="relative bg-slate-950 text-white py-24 sm:py-28 border-b border-slate-800 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/application/studio.jpg"
+            src="/images/backgrounds/986.jpg"
             alt="RUIPRO News and Industry Updates"
             fill
-            className="object-cover object-center opacity-30"
+            className="object-cover object-center opacity-75"
             priority
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/50 to-slate-950/60" />
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-          <h1 className="text-3xl sm:text-5xl font-bold font-heading mb-4">
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold font-heading mb-5">
             News &amp; Media
           </h1>
-          <div className="w-20 h-0.5 bg-[#F16D2C] mx-auto mb-5" />
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div className="w-20 h-0.5 bg-[#F16D2C] mx-auto mb-7" />
+          <p className="text-[15px] text-slate-200 leading-[1.5]">
             Preserving our history of optical achievements, distributor partnerships, laboratory certifications, and verified YouTube reviews dating from 2018 to today.
           </p>
         </div>
@@ -119,32 +119,57 @@ export default function NewsPage({
               </div>
 
               {/* Text Body */}
-              <div className="p-6 flex flex-col flex-grow">
-                <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-2">
+              <div className="p-7 flex flex-col flex-grow">
+                <div className="flex items-center gap-1.5 text-xs text-slate-400 mb-3">
                   <Calendar className="w-3.5 h-3.5" />
                   <span>{article.date}</span>
                 </div>
-                <h2 className="text-base font-bold text-slate-900 group-hover:text-[#F16D2C] transition-colors line-clamp-2 mb-3 font-heading">
+                <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#F16D2C] transition-colors line-clamp-2 mb-3.5 font-heading leading-snug">
                   <Link href={'/news/' + article.slug}>
                     {article.title}
                   </Link>
                 </h2>
-                <p className="text-xs text-slate-500 line-clamp-3 mb-6 flex-grow leading-relaxed">
+                <p className="text-[15px] text-slate-600 line-clamp-3 mb-6 flex-grow leading-[1.5]">
                   {article.excerpt}
                 </p>
 
                 <div className="pt-4 border-t border-slate-100 mt-auto">
                   <Link
                     href={'/news/' + article.slug}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F16D2C] hover:text-[#d9571f] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F16D2C] hover:text-[#d9571f] transition-colors"
                   >
                     <span>Read Full Story</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-4 h-4" />
                   </Link>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 4. Callout Strip: Creating a High-Quality Media Room */}
+      <section className="relative w-full bg-slate-900 text-white py-16 sm:py-20 px-4 border-t border-slate-800 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="/images/backgrounds/986.jpg"
+            alt="Creating a High-Quality Media Room"
+            fill
+            className="object-cover object-center opacity-85"
+          />
+          <div className="absolute inset-0 bg-slate-950/35" />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-8 text-center sm:text-left">
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-bold font-heading">Creating a High-Quality Media Room?</h3>
+            <p className="text-[15px] text-slate-300 mt-2 leading-[1.5]">Any question or suggestion, please do not hesitate to contact us!</p>
+          </div>
+          <Link
+            href="/contact"
+            className="bg-[#F16D2C] hover:bg-[#d9571f] text-white px-8 py-3.5 rounded-[8px] text-sm font-bold uppercase tracking-wider transition-colors shrink-0 shadow-md"
+          >
+            Contact Us
+          </Link>
         </div>
       </section>
     </div>

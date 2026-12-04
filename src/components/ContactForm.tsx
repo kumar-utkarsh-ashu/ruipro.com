@@ -81,11 +81,11 @@ export default function ContactForm() {
   };
 
   return (
-    <div id="contact-form" className="bg-white border border-slate-200 p-6 sm:p-8 shadow-2xs">
-      <div className="mb-6">
-        <h3 className="text-xl font-bold text-slate-900 font-heading mb-1">Contact Us</h3>
-        <div className="w-12 h-0.5 bg-[#F16D2C] mb-3" />
-        <p className="text-xs sm:text-sm text-slate-500">
+    <div id="contact-form" className="bg-white border border-slate-200 p-7 sm:p-10 shadow-2xs">
+      <div className="mb-8">
+        <h3 className="text-2xl font-bold text-slate-900 font-heading mb-2">Contact Us</h3>
+        <div className="w-12 h-0.5 bg-[#F16D2C] mb-4" />
+        <p className="text-[15px] text-slate-600 leading-[1.5]">
           Our technical and support team will respond within 24 business hours.
         </p>
       </div>
@@ -112,7 +112,7 @@ export default function ContactForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-6">
         {/* Anti-Bot Honeypot */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="website_hp">Leave this field blank</label>
@@ -126,40 +126,40 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Your Name *</label>
             <input
               type="text"
               required
               maxLength={MAX_INPUT_LENGTH}
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
+              className="w-full px-4 py-3 border border-slate-300 text-[15px] leading-[1.5] focus:outline-none focus:border-[#F16D2C]"
               placeholder="Your name"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Your Email *</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Your Email *</label>
             <input
               type="email"
               required
               maxLength={MAX_INPUT_LENGTH}
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
+              className="w-full px-4 py-3 border border-slate-300 text-[15px] leading-[1.5] focus:outline-none focus:border-[#F16D2C]"
               placeholder="Your email"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Inquiry Category *</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Inquiry Category *</label>
             <select
               value={formData.category}
               onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#F16D2C]"
+              className="w-full px-4 py-3 border border-slate-300 text-[15px] leading-[1.5] bg-white focus:outline-none focus:border-[#F16D2C]"
             >
               <option value="General Support">General Support</option>
               <option value="Distributor Application">Distributor Application</option>
@@ -169,23 +169,23 @@ export default function ContactForm() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Subject *</label>
+            <label className="block text-sm font-semibold text-slate-700 mb-2">Subject *</label>
             <input
               type="text"
               required
               maxLength={MAX_INPUT_LENGTH}
               value={formData.subject}
               onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-              className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C]"
+              className="w-full px-4 py-3 border border-slate-300 text-[15px] leading-[1.5] focus:outline-none focus:border-[#F16D2C]"
               placeholder="Subject"
             />
           </div>
         </div>
 
         <div>
-          <div className="flex items-center justify-between mb-1">
-            <label className="block text-xs font-semibold text-slate-700">Your Message *</label>
-            <span className="text-[11px] text-slate-400">
+          <div className="flex items-center justify-between mb-2">
+            <label className="block text-sm font-semibold text-slate-700">Your Message *</label>
+            <span className="text-xs text-slate-400">
               {charCount} / {MAX_MESSAGE_LENGTH} characters
             </span>
           </div>
@@ -198,7 +198,7 @@ export default function ContactForm() {
               setFormData({ ...formData, message: e.target.value });
               setCharCount(e.target.value.length);
             }}
-            className="w-full px-3.5 py-2.5 border border-slate-300 text-sm focus:outline-none focus:border-[#F16D2C] resize-y"
+            className="w-full px-4 py-3 border border-slate-300 text-[15px] leading-[1.5] focus:outline-none focus:border-[#F16D2C] resize-y"
             placeholder="Please detail your inquiry, specifications, or distribution requirements..."
           />
         </div>
@@ -207,7 +207,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className="w-full inline-flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-3.5 rounded-[8px] text-xs font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 disabled:opacity-50"
+          className="w-full inline-flex items-center justify-center gap-2 bg-[#F16D2C] hover:bg-[#d9571f] text-white py-4 rounded-[8px] text-sm font-bold uppercase tracking-wider transition-all shadow-md active:scale-95 disabled:opacity-50"
         >
           {status === 'submitting' ? (
             <span>Submitting...</span>
